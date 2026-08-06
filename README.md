@@ -48,6 +48,11 @@ wave, secrets sealed into the repo, dependency updates automerged by Renovate.
 Three independent root modules for Proxmox, Cloudflare and AWS. Separate state
 files, no cross stack lookups, coupling documented instead of encoded.
 
+**[networkkeeper](https://github.com/Nebu2k/networkkeeper)**
+Keeps macOS network drives mounted. Reconnects within seconds of a VPN coming
+up, takes credentials from the Keychain, and stops itself after a failed
+password so it can never lock out an AD account. SMB, AFP and NFS.
+
 **[kicktipp-transfer](https://github.com/Nebu2k/kicktipp-transfer)**
 Copies football predictions between Kicktipp rounds, across accounts. Matches
 games by kickoff and teams rather than internal IDs, then verifies the result.
