@@ -7,6 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes">
+  <img src="https://img.shields.io/badge/Talos-FF7300?style=flat-square&logo=talos&logoColor=white" alt="Talos Linux">
   <img src="https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white" alt="Terraform">
   <img src="https://img.shields.io/badge/Argo%20CD-EF7B4D?style=flat-square&logo=argo&logoColor=white" alt="Argo CD">
   <img src="https://img.shields.io/badge/Proxmox-E57000?style=flat-square&logo=proxmox&logoColor=white" alt="Proxmox">
@@ -18,35 +19,38 @@
 
 ## The homelab
 
-A five node K3s cluster at home, deliberately built from mismatched hardware:
-Raspberry Pis, a mini PC and VMs on Proxmox, arm64 next to amd64. No single box
-can take the cluster down, and every chart has to survive both architectures.
+A three node Talos Linux cluster at home, every node a control plane node, and
+deliberately built from mismatched hardware: a Raspberry Pi 5, a mini PC and a
+VM on Proxmox, arm64 next to amd64. Losing any single box keeps etcd quorum and
+one Longhorn replica, and every chart has to survive both architectures.
 
-Everything above the control plane is reconciled by Argo CD, App of Apps with
+Everything above the machine config is reconciled by Argo CD, App of Apps with
 sync waves. Nothing gets deployed by hand, and if it did, Argo would take it
 back.
 
 | Layer | What runs there |
 | --- | --- |
 | Ingress and certs | Traefik, cert-manager with a Cloudflare DNS-01 wildcard |
-| Storage | Longhorn, CIFS via csi-driver-smb, backups to a UniFi NAS |
+| Storage | Longhorn, CIFS via csi-driver-smb, backups to a UniFi NAS and to S3 |
 | Networking | MetalLB, split-horizon DNS via Blocky, dual stack with IPv6 ULAs |
-| Observability | kube-prometheus-stack, Gatus, Beszel, exporters for Proxmox and UniFi |
-| Lifecycle | Renovate with automerge, system-upgrade-controller, Kured, Sealed Secrets |
-| Payload | Home Assistant, Paperless-ngx, Teslamate, and a few things that just live there |
+| Observability | kube-prometheus-stack, Gatus, exporters for Proxmox and UniFi, backup freshness probes |
+| Lifecycle | Renovate with automerge, Sealed Secrets, Reloader, node upgrades via talosctl |
+| Payload | Home Assistant, Paperless-ngx, Teslamate, Mealie, an ADS-B feeder, and a few things that just live there |
 
-Everything outside the cluster is Terraform: the Proxmox VMs, the public DNS,
-and the S3 buckets and IAM users behind the offsite backups.
+Everything outside the cluster is Terraform: the Proxmox VM and LXC, the public
+DNS, and the S3 buckets and IAM users behind the offsite backups.
 
 ## Repositories worth a look
 
 **[kubernetes-homelab](https://github.com/Nebu2k/kubernetes-homelab)**
-The full cluster as code. Argo CD App of Apps, 25+ applications ordered by sync
-wave, secrets sealed into the repo, dependency updates automerged by Renovate.
+The full cluster as code. Talos machine configs via talhelper, Argo CD App of
+Apps, 29 applications ordered by sync wave, secrets sealed into the repo,
+dependency updates automerged by Renovate.
 
 **[homelab-terraform](https://github.com/Nebu2k/homelab-terraform)**
-Three independent root modules for Proxmox, Cloudflare and AWS. Separate state
-files, no cross stack lookups, coupling documented instead of encoded.
+Five independent root modules for Proxmox, Cloudflare, the website zones, AWS
+and the Argo CD bootstrap. One state file each, the two remote state lookups
+documented along with the apply order they imply.
 
 **[networkkeeper](https://github.com/Nebu2k/networkkeeper)**
 Keeps macOS network drives mounted. Reconnects within seconds of a VPN coming
@@ -60,8 +64,8 @@ games by kickoff and teams rather than internal IDs, then verifies the result.
 ## Also in the toolbox
 
 Python, Go, Bash for the glue. TypeScript and Astro for the websites, shipped on
-Cloudflare. Swift and SwiftUI for a handful of iOS apps that started as a way to
-score card games at the kitchen table.
+Cloudflare Workers. Swift and SwiftUI for a handful of iOS apps that started as
+a way to score card games at the kitchen table.
 
 <p align="center">
   <sub>Every repo here is the real thing, running right now. Nothing is a demo.</sub>
