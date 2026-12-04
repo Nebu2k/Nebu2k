@@ -34,8 +34,8 @@ back.
 | Storage | Longhorn, CIFS via csi-driver-smb, backups to a UniFi NAS and to S3 |
 | Networking | MetalLB, split-horizon DNS via Blocky, dual stack with IPv6 ULAs |
 | Observability | kube-prometheus-stack, Gatus, exporters for Proxmox and UniFi, backup freshness probes |
-| Lifecycle | Renovate with automerge, Sealed Secrets, Reloader, node upgrades via talosctl |
-| Payload | Home Assistant, Paperless-ngx, Teslamate, Mealie, an ADS-B feeder, and a few things that just live there |
+| Lifecycle | Renovate with automerge, Sealed Secrets, Reloader, Talos and Kubernetes upgrades via tuppr |
+| Payload | Home Assistant, Paperless-ngx, Teslamate, Mealie, Filmregal, an ADS-B feeder, and a few things that just live there |
 
 Everything outside the cluster is Terraform: the Proxmox VM and LXC, the public
 DNS, and the S3 buckets and IAM users behind the offsite backups.
@@ -43,14 +43,21 @@ DNS, and the S3 buckets and IAM users behind the offsite backups.
 ## Repositories worth a look
 
 **[kubernetes-homelab](https://github.com/Nebu2k/kubernetes-homelab)**
-The full cluster as code. Talos machine configs via talhelper, Argo CD App of
-Apps, 29 applications ordered by sync wave, secrets sealed into the repo,
+The full cluster as code. Talos machine configs via talosctl, Argo CD App of
+Apps, 35 applications ordered by sync wave, secrets sealed into the repo,
 dependency updates automerged by Renovate.
 
 **[homelab-terraform](https://github.com/Nebu2k/homelab-terraform)**
 Five independent root modules for Proxmox, Cloudflare, the website zones, AWS
 and the Argo CD bootstrap. One state file each, the two remote state lookups
 documented along with the apply order they imply.
+
+**[filmregal](https://github.com/Nebu2k/filmregal)**
+What our household watched, with whom and how everyone liked it: watchlists
+per person, suggestions that say why, age limits for the kids. Python standard
+library and SQLite, in German and English. The cluster pulls it as a remote
+kustomize base pinned to a release tag, so the public repo carries no family
+data.
 
 **[networkkeeper](https://github.com/Nebu2k/networkkeeper)**
 Keeps macOS network drives mounted. Reconnects within seconds of a VPN coming
