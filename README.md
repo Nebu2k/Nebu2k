@@ -35,7 +35,7 @@ back.
 | Networking | MetalLB, split-horizon DNS via Blocky, dual stack with IPv6 ULAs |
 | Observability | kube-prometheus-stack, Gatus, exporters for Proxmox and UniFi, backup freshness probes |
 | Lifecycle | Renovate with automerge, Sealed Secrets, Reloader, Talos and Kubernetes upgrades via tuppr |
-| Payload | Home Assistant, Paperless-ngx, Teslamate, Mealie, Filmregal, an ADS-B feeder, and a few things that just live there |
+| Payload | Home Assistant, Paperless-ngx, Teslamate, Mealie, MovieSheet, an ADS-B feeder, and a few things that just live there |
 
 Everything outside the cluster is Terraform: the Proxmox VM and LXC, the public
 DNS, and the S3 buckets and IAM users behind the offsite backups.
@@ -52,12 +52,13 @@ Five independent root modules for Proxmox, Cloudflare, the website zones, AWS
 and the Argo CD bootstrap. One state file each, the two remote state lookups
 documented along with the apply order they imply.
 
-**[filmregal](https://github.com/Nebu2k/filmregal)**
+**[moviesheet](https://github.com/Nebu2k/moviesheet)**
 What our household watched, with whom and how everyone liked it: watchlists
-per person, suggestions that say why, age limits for the kids. Python standard
-library and SQLite, in German and English. The cluster pulls it as a remote
-kustomize base pinned to a release tag, so the public repo carries no family
-data.
+per person, suggestions that say why, age limits for the kids, a review of
+each year and an import of the Netflix history. Python standard library and
+SQLite, in German and English. The cluster pulls it as a remote kustomize base
+pinned to a release tag, so the public repo carries no family data. An iOS app
+that connects to it or runs on its own is in the works.
 
 **[networkkeeper](https://github.com/Nebu2k/networkkeeper)**
 Keeps macOS network drives mounted. Reconnects within seconds of a VPN coming
