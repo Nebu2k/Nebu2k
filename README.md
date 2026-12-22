@@ -50,8 +50,8 @@ dependency updates automerged by Renovate.
 
 **[homelab-terraform](https://github.com/Nebu2k/homelab-terraform)**
 Six independent root modules for Proxmox, UniFi, Cloudflare, the website zones,
-AWS and the Argo CD bootstrap. One state file each, the two remote state lookups
-documented along with the apply order they imply.
+AWS and the Argo CD bootstrap. One state file each, the one remote state lookup
+documented along with the apply order it implies.
 
 **[moviesheet](https://github.com/Nebu2k/moviesheet)**
 What our household watched, with whom and how everyone liked it: watchlists
