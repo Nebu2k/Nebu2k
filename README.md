@@ -37,8 +37,9 @@ back.
 | Lifecycle | Renovate with automerge, Sealed Secrets, Reloader, Talos and Kubernetes upgrades via tuppr |
 | Payload | Home Assistant, Paperless-ngx, Teslamate, Mealie, MovieSheet, an ADS-B feeder, and a few things that just live there |
 
-Everything outside the cluster is Terraform: the Proxmox VM and LXC, the public
-DNS, and the S3 buckets and IAM users behind the offsite backups.
+Everything outside the cluster is Terraform: the Proxmox VM and LXC, the UniFi
+network, the public DNS, and the S3 buckets and IAM users behind the offsite
+backups.
 
 ## Repositories worth a look
 
@@ -48,8 +49,8 @@ Apps, 35 applications ordered by sync wave, secrets sealed into the repo,
 dependency updates automerged by Renovate.
 
 **[homelab-terraform](https://github.com/Nebu2k/homelab-terraform)**
-Five independent root modules for Proxmox, Cloudflare, the website zones, AWS
-and the Argo CD bootstrap. One state file each, the two remote state lookups
+Six independent root modules for Proxmox, UniFi, Cloudflare, the website zones,
+AWS and the Argo CD bootstrap. One state file each, the two remote state lookups
 documented along with the apply order they imply.
 
 **[moviesheet](https://github.com/Nebu2k/moviesheet)**
